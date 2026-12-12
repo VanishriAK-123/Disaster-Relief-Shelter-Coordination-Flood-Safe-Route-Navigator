@@ -195,7 +195,7 @@ function findSafeRoute() {
         behavior: "smooth"
     });
 }
-let shelters = [];
+let shelters = JSON.parse(localStorage.getItem("shelters")) || [];
 
 document.getElementById("shelterForm")
 .addEventListener("submit", function(event) {
@@ -227,6 +227,7 @@ document.getElementById("shelterForm")
     };
 
     shelters.push(shelter);
+    localStorage.setItem("shelters", JSON.stringify(shelters));
 
     displayShelters();
 
@@ -234,22 +235,43 @@ document.getElementById("shelterForm")
 });
 
 function displayShelters() {
+    const shelterList = document.getElementById("shelterList");
 
-    let output = "";
+    if (!shelterList) {
+        return;
+    }
+
+    shelterList.textContent = "";
+
+    if (shelters.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.textContent = "No registered shelters are available yet.";
+        shelterList.appendChild(emptyMessage);
+        return;
+    }
 
     shelters.forEach(function(shelter) {
+        const card = document.createElement("article");
+        card.className = "shelter-card";
 
-        output += `
-        <div class="shelter-card">
-            <h3>${shelter.name}</h3>
-            <p>Location: ${shelter.location}</p>
-            <p>Total Beds: ${shelter.totalBeds}</p>
-            <p>Available Beds: ${shelter.availableBeds}</p>
-            <p>Food Stock: ${shelter.food}</p>
-            <p>Medical Supplies: ${shelter.medical}</p>
-        </div>
-        `;
+        const heading = document.createElement("h3");
+        heading.textContent = shelter.name;
+        card.appendChild(heading);
+
+        [
+            "Location: " + shelter.location,
+            "Total Beds: " + shelter.totalBeds,
+            "Available Beds: " + shelter.availableBeds,
+            "Food Stock: " + shelter.food,
+            "Medical Supplies: " + shelter.medical
+        ].forEach(function(detail) {
+            const paragraph = document.createElement("p");
+            paragraph.textContent = detail;
+            card.appendChild(paragraph);
+        });
+
+        shelterList.appendChild(card);
     });
-
-    document.getElementById("shelterList").innerHTML = output;
 }
+
+displayShelters();
