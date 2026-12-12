@@ -1,0 +1,351 @@
+/* Basic Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* Navigation */
+header {
+    background: #123b5d;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+/* Home Section */
+.hero {
+    background: #087e8b;
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+button {
+    background: #e63946;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #b91c1c;
+}
+
+/* Emergency Alert */
+.alert {
+    background: #fee2e2;
+    color: #991b1b;
+    margin: 25px auto;
+    padding: 20px;
+    width: 90%;
+    border-left: 6px solid #dc2626;
+    border-radius: 5px;
+}
+
+/* Features */
+.features {
+    padding: 35px 5%;
+    text-align: center;
+}
+
+.features h2 {
+    margin-bottom: 25px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px
+        rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    margin-bottom: 18px;
+}
+
+/* Shelter */
+.shelters {
+    padding: 40px 5%;
+    text-align: center;
+}
+
+.shelter-box {
+    background: white;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 450px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px
+        rgba(0, 0, 0, 0.1);
+}
+
+/* Contacts */
+.contacts {
+    background: #e0f2fe;
+    padding: 35px;
+    text-align: center;
+}
+
+/* Footer */
+footer {
+    background: #123b5d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Mobile Design */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+}.map-section {
+    padding: 30px;
+    text-align: center;
+}
+
+#map {
+    height: 400px;
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.map-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px;
+}.map-section {
+    padding: 30px;
+    text-align: center;
+}
+
+#map {
+    height: 400px;
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.map-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px;
+}
+.report-section {
+    padding: 30px;
+    text-align: center;
+}
+
+#hazardForm {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#hazardForm input,
+#hazardForm select,
+#hazardForm textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#hazardForm button {
+    background: #087e8b;
+    color: white;
+    padding: 12px;
+    border: none;
+    cursor: pointer;
+}
+#reportResult {
+    max-width: 600px;
+    margin: 20px auto;
+    text-align: left;
+}
+
+#reportResult div {
+    background: #f1f5f9;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+.route-section {
+    padding: 30px;
+    text-align: center;
+}
+
+.route-section input {
+    padding: 12px;
+    width: 250px;
+    max-width: 90%;
+    margin: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.route-section button {
+    padding: 12px 20px;
+    background: #087e8b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#routeResult {
+    margin: 20px;
+    font-weight: bold;
+}
+.admin-section {
+    padding: 30px;
+    text-align: center;
+}
+
+#adminReports {
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+.admin-card {
+    background: #f1f5f9;
+    padding: 15px;
+    margin: 12px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.admin-card button {
+    padding: 10px 15px;
+    background: #087e8b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+/* Admin Dashboard Design */
+
+.admin-section {
+    padding: 40px 20px;
+    text-align: center;
+    background: #eef5f8;
+}
+
+#adminReports {
+    max-width: 750px;
+    margin: 25px auto;
+}
+
+.admin-card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.10);
+    border-left: 5px solid #087e8b;
+}
+
+.admin-card h3 {
+    color: #123b5d;
+    margin-bottom: 12px;
+}
+
+.admin-card p {
+    margin: 8px 0;
+    color: #333;
+}
+
+.admin-card button {
+    background: #087e8b;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.admin-card button:hover {
+    background: #065c66;
+}
+
+.status-pending {
+    color: #b7791f;
+    font-weight: bold;
+}
+
+.status-verified {
+    color: #16803c;
+    font-weight: bold;
+}

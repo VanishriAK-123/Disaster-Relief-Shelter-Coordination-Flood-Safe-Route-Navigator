@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Disaster Relief Navigator</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css">
+</head>
+
+
+<body>
+    
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo">
+            🛡️ Disaster Relief Navigator
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#shelters">Shelters</a>
+            <a href="#contacts">Emergency Contacts</a>
+             <a href="#admin">Admin</a>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+        <h1>Stay Safe. Find Help.</h1>
+
+        <p>
+            Find safe routes, nearby shelters and
+            emergency assistance during floods.
+        </p>
+
+        <button onclick="showEmergency()">
+            Get Emergency Help
+        </button>
+    </section>
+
+    <!-- Emergency Alert -->
+    <section class="alert">
+        <h2>⚠️ Emergency Alert</h2>
+
+        <p>
+            Stay alert! Check road conditions before
+            travelling during flood emergencies.
+        </p>
+    </section>
+
+    <!-- Main Features -->
+    <section class="features" id="features">
+
+        <h2>Our Services</h2>
+
+        <div class="card-container">
+
+            <div class="card">
+                <h3>🗺️ Crisis Map</h3>
+                <p>View flooded roads and safe zones.</p>
+                <button onclick="openFeature('Crisis Map')">
+                    View Map
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>🚨 Report Hazard</h3>
+                <p>Report dangerous roads and locations.</p>
+                <button onclick="openFeature('Report Hazard')">
+                    Report Now
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>🧭 Safe Route</h3>
+                <p>Find a safe route to nearby shelters.</p>
+                <button onclick="openFeature('Safe Route')">
+                    Find Route
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>🏠 Relief Shelters</h3>
+                <p>Find shelters with available beds.</p>
+                <button onclick="openFeature('Relief Shelters')">
+                    View Shelters
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Shelter Section -->
+    <section class="shelters" id="shelters">
+        <h2>Relief Shelter Information</h2>
+
+        <p>
+            Find available shelter facilities during
+            emergency situations.
+        </p>
+
+        <div class="shelter-box">
+            <h3>Community Relief Centre</h3>
+            <p>Location: Hubballi</p>
+            <p>Available Beds: 35</p>
+            <p>Food: Available</p>
+            <p>Medical Supplies: Available</p>
+        </div>
+    </section>
+    <!-- Report Hazard Section -->
+<section class="report-section" id="report-hazard">
+
+    <h2>Report a Hazard</h2>
+
+    <p>Help others by reporting dangerous locations.</p>
+
+    <form id="hazardForm">
+
+        <label>Hazard Category:</label>
+
+        <select id="category" required>
+            <option value="">Select Hazard</option>
+            <option>Flooded Road</option>
+            <option>Blocked Bridge</option>
+            <option>Fallen Electric Pole</option>
+            <option>Damaged Road</option>
+        </select>
+
+        <label>Severity:</label>
+
+        <select id="severity" required>
+            <option value="">Select Severity</option>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+        </select>
+
+        <label>Location:</label>
+
+        <input type="text" id="location"
+        placeholder="Enter location" required>
+
+        <label>Description:</label>
+
+        <textarea id="description"
+        placeholder="Describe the problem" required></textarea>
+
+        <button type="submit">Submit Hazard Report</button>
+
+    </form>
+
+    <div id="reportResult"></div>
+
+</section>
+<!-- Safe Route Finder -->
+<section class="route-section" id="safe-route">
+
+    <h2>Find a Safe Route</h2>
+
+    <p>Enter your location to find a relief shelter.</p>
+
+    <input type="text" id="userLocation"
+           placeholder="Enter your current location">
+
+    <button onclick="findSafeRoute()">
+        Find Safe Route
+    </button>
+
+    <div id="routeResult"></div>
+
+</section>
+<!-- Admin Dashboard -->
+<section class="admin-section" id="admin">
+
+    <h2>Admin Dashboard</h2>
+
+    <p>Review and verify citizen hazard reports.</p>
+
+    <div id="adminReports"></div>
+
+</section>
+
+
+    <!-- Emergency Contacts -->
+    <section class="contacts" id="contacts">
+        <h2>Emergency Information</h2>
+
+        <p>National Emergency Number: 112</p>
+        <p>Use this number for emergency assistance in India.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            © 2026 Disaster Relief Navigator
+        </p>
+
+        <p>Stay Safe. Help Others.</p>
+    </footer>
+
+    
+
+<section class="map-section" id="crisis-map">
+
+    <h2>Interactive Crisis Map</h2>
+
+    <p>View emergency shelters and flooded roads.</p>
+
+    <div class="map-legend">
+        <span>🟢 Safe Shelter</span>
+        <span>🔴 Flooded Road</span>
+        <span>🟡 Medium Risk</span>
+        <span>🔵 Safe Zone</span>
+    </div>
+
+    <div id="map"></div>
+
+</section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+
+
+
+</body>
+</html>
