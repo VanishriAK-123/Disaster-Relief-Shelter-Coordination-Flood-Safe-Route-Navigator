@@ -187,6 +187,46 @@ href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-mach
     <div id="adminReports"></div>
 
 </section>
+<section id="shelter-management">
+    <h2>Shelter Management</h2>
+
+    <form id="shelterForm">
+
+        <input type="text"
+               id="shelterName"
+               placeholder="Shelter Name"
+               required>
+
+        <input type="text"
+               id="shelterLocation"
+               placeholder="Shelter Location"
+               required>
+
+        <input type="number"
+               id="totalBeds"
+               placeholder="Total Beds"
+               required>
+
+        <input type="number"
+               id="occupiedBeds"
+               placeholder="Occupied Beds"
+               required>
+
+        <input type="number"
+               id="foodStock"
+               placeholder="Food Stock"
+               required>
+
+        <input type="number"
+               id="medicalStock"
+               placeholder="Medical Supplies"
+               required>
+
+        <button type="submit">Add Shelter</button>
+    </form>
+
+    <div id="shelterList"></div>
+</section>
 
 
     <!-- Emergency Contacts -->
