@@ -195,61 +195,61 @@ function findSafeRoute() {
         behavior: "smooth"
     });
 }
-// Admin Dashboard
-/* Admin Dashboard Design */
+let shelters = [];
 
-.admin-section {
-    padding: 40px 20px;
-    text-align: center;
-    background: #eef5f8;
-}
+document.getElementById("shelterForm")
+.addEventListener("submit", function(event) {
 
-#adminReports {
-    max-width: 750px;
-    margin: 25px auto;
-}
+    event.preventDefault();
 
-.admin-card {
-    background: white;
-    padding: 20px;
-    margin: 15px 0;
-    border-radius: 12px;
-    text-align: left;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.10);
-    border-left: 5px solid #087e8b;
-}
+    let name = document.getElementById("shelterName").value;
+    let location = document.getElementById("shelterLocation").value;
 
-.admin-card h3 {
-    color: #123b5d;
-    margin-bottom: 12px;
-}
+    let total = Number(document.getElementById("totalBeds").value);
+    let occupied = Number(document.getElementById("occupiedBeds").value);
 
-.admin-card p {
-    margin: 8px 0;
-    color: #333;
-}
+    let food = Number(document.getElementById("foodStock").value);
+    let medical = Number(document.getElementById("medicalStock").value);
 
-.admin-card button {
-    background: #087e8b;
-    color: white;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 6px;
-    cursor: pointer;
-    margin-top: 10px;
-}
+    if (total <= 0 || occupied < 0 || occupied > total ||
+        food < 0 || medical < 0) {
+        alert("Please enter valid shelter details.");
+        return;
+    }
 
-.admin-card button:hover {
-    background: #065c66;
-}
+    let shelter = {
+        name: name,
+        location: location,
+        totalBeds: total,
+        availableBeds: total - occupied,
+        food: food,
+        medical: medical
+    };
 
-.status-pending {
-    color: #b7791f;
-    font-weight: bold;
-}
+    shelters.push(shelter);
 
-.status-verified {
-    color: #16803c;
-    font-weight: bold;
+    displayShelters();
+
+    document.getElementById("shelterForm").reset();
+});
+
+function displayShelters() {
+
+    let output = "";
+
+    shelters.forEach(function(shelter) {
+
+        output += `
+        <div class="shelter-card">
+            <h3>${shelter.name}</h3>
+            <p>Location: ${shelter.location}</p>
+            <p>Total Beds: ${shelter.totalBeds}</p>
+            <p>Available Beds: ${shelter.availableBeds}</p>
+            <p>Food Stock: ${shelter.food}</p>
+            <p>Medical Supplies: ${shelter.medical}</p>
+        </div>
+        `;
+    });
+
+    document.getElementById("shelterList").innerHTML = output;
 }
-    
