@@ -271,13 +271,55 @@ function displayShelters() {
     });
 
     const shelterList = document.getElementById("shelterList");
-
     if (shelterList) {
         shelterList.innerHTML = output;
     }
 
     updateShelterDashboard();
     displaySheltersOnMap();
+}
+
+function searchShelters() {
+    const query = document.getElementById("searchLocation").value.trim().toLowerCase();
+    const searchResults = document.getElementById("searchResults");
+
+    searchResults.textContent = "";
+
+    if (!query) {
+        searchResults.textContent = "Enter a location to search for shelters.";
+        return;
+    }
+
+    const matches = shelters.filter(function(shelter) {
+        return String(shelter.location || "").toLowerCase().includes(query);
+    });
+
+    if (matches.length === 0) {
+        searchResults.textContent = "No shelters found for that location.";
+        return;
+    }
+
+    matches.forEach(function(shelter) {
+        const card = document.createElement("article");
+        card.className = "shelter-search-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = shelter.name;
+        card.appendChild(heading);
+
+        [
+            "Location: " + shelter.location,
+            "Available Beds: " + shelter.availableBeds,
+            "Food Stock: " + shelter.food,
+            "Medical Supplies: " + shelter.medical
+        ].forEach(function(detail) {
+            const paragraph = document.createElement("p");
+            paragraph.textContent = detail;
+            card.appendChild(paragraph);
+        });
+
+        searchResults.appendChild(card);
+    });
 }
 
 function deleteShelter(index) {
@@ -299,9 +341,7 @@ function deleteShelter(index) {
 
         alert("Shelter deleted successfully!");
     }
-}
-
-function updateShelter(index) {
+}function updateShelter(index) {
 
     let shelter = shelters[index];
 
@@ -332,12 +372,11 @@ function updateShelter(index) {
     );
 
     displayShelters();
+    updateEmergencyDashboard();
     displaySheltersOnMap();
 
     alert("Shelter updated successfully!");
-}
-
-// Load saved hazard reports
+}// Load saved hazard reports
 let hazardReports = JSON.parse(
     localStorage.getItem("hazardReports")
 ) || [];
@@ -405,8 +444,9 @@ function saveHazards() {
     );
 
     displayHazards();
+updateEmergencyDashboard();
 }
-// Add additional locations to the map initialized above.
+// Add additional emergency locations to the map initialized above.
 let hubballiMarker = L.marker([15.3647, 75.1240])
     .addTo(map);
 
@@ -489,9 +529,7 @@ document.getElementById("findRoute")
             "Unable to find route. Please try again.";
     });
 
-});
-
-function displayHazardsOnMap() {
+});function displayHazardsOnMap() {
 
     // Remove old hazard markers
     if (window.hazardMarkers) {
@@ -543,9 +581,7 @@ function displayHazardsOnMap() {
         window.hazardMarkers.push(marker);
 
     });
-}
-
-function displaySheltersOnMap() {
+}function displaySheltersOnMap() {
 
     // Remove previous shelter markers
     if (window.shelterMarkers) {
@@ -583,9 +619,7 @@ function displaySheltersOnMap() {
         window.shelterMarkers.push(marker);
 
     });
-}
-
-function updateShelterDashboard() {
+}function updateShelterDashboard() {
 
     let totalShelters = shelters.length;
 
@@ -614,49 +648,108 @@ function updateShelterDashboard() {
         totalMedical;
 }
 
-function searchShelters() {
-    const searchLocation = document.getElementById("searchLocation");
-    const searchResults = document.getElementById("searchResults");
-    const query = searchLocation.value.trim().toLowerCase();
+// Display dashboard when website opens
+updateShelterDashboard();
+function updateEmergencyDashboard() {
 
-    searchResults.textContent = "";
+    // Total hazard reports
+    let total = hazardReports.length;
 
-    if (!query) {
-        searchResults.textContent = "Enter a location to search for shelters.";
-        return;
-    }
+    // Count verified reports
+    let verified = hazardReports.filter(function(report) {
+        return report.status === "Verified";
+    }).length;
 
-    const matches = shelters.filter(function(shelter) {
-        return shelter.location.toLowerCase().includes(query);
-    });
+    // Count pending reports
+    let pending = hazardReports.filter(function(report) {
+        return report.status === "Pending" ||
+            report.status === "Pending Verification";
+    }).length;
 
-    if (matches.length === 0) {
-        searchResults.textContent = "No shelters found for that location.";
-        return;
-    }
+    // Total shelters
+    let totalShelters = shelters.length;
 
-    matches.forEach(function(shelter) {
-        const card = document.createElement("article");
-        card.className = "shelter-search-card";
+    // Calculate available beds
+    let beds = shelters.reduce(function(total, shelter) {
+        return total + Number(shelter.availableBeds);
+    }, 0);
 
-        const heading = document.createElement("h3");
-        heading.textContent = shelter.name;
-        card.appendChild(heading);
+    // Display values
+    document.getElementById("totalReports").innerText = total;
 
-        [
-            "Location: " + shelter.location,
-            "Available Beds: " + shelter.availableBeds,
-            "Food Stock: " + shelter.food,
-            "Medical Supplies: " + shelter.medical
-        ].forEach(function(detail) {
-            const paragraph = document.createElement("p");
-            paragraph.textContent = detail;
-            card.appendChild(paragraph);
-        });
+    document.getElementById("verifiedReports").innerText = verified;
 
-        searchResults.appendChild(card);
+    document.getElementById("pendingReports").innerText = pending;
+
+    document.getElementById("emergencyShelters").innerText =
+        totalShelters;
+
+    document.getElementById("emergencyBeds").innerText = beds;
+}
+
+// Update dashboard
+updateEmergencyDashboard();
+// Emergency Alert System
+
+let emergencyAlerts = JSON.parse(
+    localStorage.getItem("emergencyAlerts")
+) || [];
+
+function displayAlerts() {
+    const alertList = document.getElementById("alertList");
+
+    alertList.innerHTML = "";
+
+    emergencyAlerts.forEach(function(alert) {
+        const card = document.createElement("div");
+
+        card.className =
+            "alert-card " + alert.level.toLowerCase();
+
+        const title = document.createElement("h3");
+        title.textContent = alert.title;
+
+        const message = document.createElement("p");
+        message.textContent = alert.message;
+
+        const level = document.createElement("strong");
+        level.textContent = "Level: " + alert.level;
+
+        card.appendChild(title);
+        card.appendChild(message);
+        card.appendChild(level);
+
+        alertList.appendChild(card);
     });
 }
 
-// Display the current shelter dashboard when the page loads.
-displayShelters();
+document.getElementById("alertForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const title = document.getElementById("alertTitle").value;
+    const message = document.getElementById("alertMessage").value;
+    const level = document.getElementById("alertLevel").value;
+
+    const newAlert = {
+        title: title,
+        message: message,
+        level: level
+    };
+
+    emergencyAlerts.unshift(newAlert);
+
+    localStorage.setItem(
+        "emergencyAlerts",
+        JSON.stringify(emergencyAlerts)
+    );
+
+    displayAlerts();
+
+    document.getElementById("alertForm").reset();
+
+    alert("Emergency alert published successfully!");
+});
+
+displayAlerts();

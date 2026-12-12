@@ -426,43 +426,90 @@ footer {
     .shelter-dashboard {
         grid-template-columns: 1fr;
     }
+}.emergency-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
 }
 
-#citizen-shelter-search {
-    padding: 35px 5%;
+.emergency-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
     text-align: center;
+    border: 1px solid #ddd;
 }
 
-#searchLocation {
+.emergency-card h3 {
+    color: #087e8b;
+}
+
+.emergency-card p {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .emergency-cards {
+        grid-template-columns: 1fr;
+    }
+}
+/* Emergency Alert System */
+
+#emergency-alerts {
+    background: #f5f5f5;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 10px;
+}
+
+#emergency-alerts h2 {
+    color: #c62828;
+}
+
+#alertForm {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+#alertForm input,
+#alertForm textarea,
+#alertForm select {
+    width: 100%;
     padding: 12px;
-    width: 280px;
-    max-width: 90%;
-    margin: 10px;
+    margin: 10px 0;
     border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+#alertForm textarea {
+    min-height: 90px;
+}
+
+#alertForm button {
+    background: #c62828;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.alert-card {
+    background: white;
+    padding: 15px;
+    margin-top: 15px;
+    border-left: 5px solid #c62828;
     border-radius: 5px;
 }
 
-#searchResults {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-    max-width: 1000px;
-    margin: 20px auto;
-    text-align: left;
+.alert-card.medium {
+    border-left-color: #ef8c00;
 }
 
-.shelter-search-card {
-    background: white;
-    padding: 22px;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-}
-
-.shelter-search-card h3 {
-    color: #123b5d;
-    margin-bottom: 12px;
-}
-
-.shelter-search-card p {
-    margin: 8px 0;
+.alert-card.low {
+    border-left-color: #218838;
 }

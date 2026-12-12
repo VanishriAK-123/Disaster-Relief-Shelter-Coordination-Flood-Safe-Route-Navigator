@@ -1,10 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet"
-href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css"/>
-
-<script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
@@ -12,21 +8,13 @@ href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-mach
     <title>Disaster Relief Navigator</title>
 
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet"
-href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css">
-<link rel="stylesheet"
-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-
-<script
-src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
-</script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css">
 </head>
 
 
 <body>
-    
+
     <!-- Navigation Bar -->
     <header>
         <div class="logo">
@@ -164,6 +152,7 @@ src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
 
         <div id="searchResults" aria-live="polite"></div>
     </section>
+
     <!-- Report Hazard Section -->
 <section class="report-section" id="report-hazard">
 
@@ -230,6 +219,40 @@ src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
 <section class="admin-section" id="admin">
 
     <h2>Admin Dashboard</h2>
+    <section id="emergency-dashboard">
+
+    <h2>Emergency Overview</h2>
+
+    <div class="emergency-cards">
+
+        <div class="emergency-card">
+            <h3>Total Reports</h3>
+            <p id="totalReports">0</p>
+        </div>
+
+        <div class="emergency-card">
+            <h3>Verified Hazards</h3>
+            <p id="verifiedReports">0</p>
+        </div>
+
+        <div class="emergency-card">
+            <h3>Pending Reports</h3>
+            <p id="pendingReports">0</p>
+        </div>
+
+        <div class="emergency-card">
+            <h3>Total Shelters</h3>
+            <p id="emergencyShelters">0</p>
+        </div>
+
+        <div class="emergency-card">
+            <h3>Available Beds</h3>
+            <p id="emergencyBeds">0</p>
+        </div>
+
+    </div>
+
+</section>
 
     <p>Review and verify citizen hazard reports.</p>
 
@@ -258,7 +281,6 @@ src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
         <p>Stay Safe. Help Others.</p>
     </footer>
 
-    
 
 <section class="map-section" id="crisis-map">
 
@@ -301,9 +323,6 @@ src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
 <p id="routeMessage"></p>
 
 </section>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="script.js"></script>
-<script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
 
 <section id="map-section">
 
@@ -314,5 +333,43 @@ src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
     <div id="map"></div>
 
 </section>
+<!-- Emergency Alert System -->
+<section id="emergency-alerts">
+    <h2>Emergency Alert System</h2>
+
+    <p>Publish important emergency information.</p>
+
+    <form id="alertForm">
+        <label>Alert Title:</label>
+        <input
+            type="text"
+            id="alertTitle"
+            placeholder="Example: Flood Warning"
+            required
+        >
+
+        <label>Alert Message:</label>
+        <textarea
+            id="alertMessage"
+            placeholder="Enter emergency instructions"
+            required
+        ></textarea>
+
+        <label>Alert Level:</label>
+        <select id="alertLevel">
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+
+        <button type="submit">Publish Alert</button>
+    </form>
+
+    <h3>Emergency Notifications</h3>
+    <div id="alertList"></div>
+</section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
