@@ -197,62 +197,447 @@ function findSafeRoute() {
 }
 let shelters = JSON.parse(localStorage.getItem("shelters")) || [];
 
-document.getElementById("shelterForm")
-.addEventListener("submit", function(event) {
+const shelterForm = document.getElementById("shelterForm");
 
-    event.preventDefault();
+if (shelterForm) {
+    shelterForm.addEventListener("submit", function(event) {
 
-    let name = document.getElementById("shelterName").value;
-    let location = document.getElementById("shelterLocation").value;
+        event.preventDefault();
 
-    let total = Number(document.getElementById("totalBeds").value);
-    let occupied = Number(document.getElementById("occupiedBeds").value);
+        let name = document.getElementById("shelterName").value;
+        let location = document.getElementById("shelterLocation").value;
 
-    let food = Number(document.getElementById("foodStock").value);
-    let medical = Number(document.getElementById("medicalStock").value);
+        let total = Number(document.getElementById("totalBeds").value);
+        let occupied = Number(document.getElementById("occupiedBeds").value);
 
-    if (total <= 0 || occupied < 0 || occupied > total ||
-        food < 0 || medical < 0) {
-        alert("Please enter valid shelter details.");
-        return;
-    }
+        let food = Number(document.getElementById("foodStock").value);
+        let medical = Number(document.getElementById("medicalStock").value);
 
-    let shelter = {
-        name: name,
-        location: location,
-        totalBeds: total,
-        availableBeds: total - occupied,
-        food: food,
-        medical: medical
-    };
+        if (total <= 0 || occupied < 0 || occupied > total ||
+            food < 0 || medical < 0) {
+            alert("Please enter valid shelter details.");
+            return;
+        }
 
-    shelters.push(shelter);
-    localStorage.setItem("shelters", JSON.stringify(shelters));
+        let shelter = {
+            name: name,
+            location: location,
+            totalBeds: total,
+            availableBeds: total - occupied,
+            food: food,
+            medical: medical
+        };
 
-    displayShelters();
+        shelters.push(shelter);
+        localStorage.setItem("shelters", JSON.stringify(shelters));
 
-    document.getElementById("shelterForm").reset();
-});
+        displayShelters();
+
+        shelterForm.reset();
+    });
+}
 
 function displayShelters() {
+
+    let output = "";
+
+    shelters.forEach(function(shelter, index) {
+
+        output += `
+        <div class="shelter-card">
+
+            <h3>${shelter.name}</h3>
+
+            <p>Location: ${shelter.location}</p>
+
+            <p>Total Beds: ${shelter.totalBeds}</p>
+
+            <p>Available Beds: ${shelter.availableBeds}</p>
+
+            <p>Food Stock: ${shelter.food}</p>
+
+            <p>Medical Supplies: ${shelter.medical}</p>
+
+            <button onclick="updateShelter(${index})">
+                Update
+            </button>
+
+            <button onclick="deleteShelter(${index})">
+                Delete
+            </button>
+
+        </div>
+        `;
+    });
+
     const shelterList = document.getElementById("shelterList");
 
-    if (!shelterList) {
+    if (shelterList) {
+        shelterList.innerHTML = output;
+    }
+
+    updateShelterDashboard();
+    displaySheltersOnMap();
+}
+
+function deleteShelter(index) {
+
+    let confirmDelete = confirm(
+        "Are you sure you want to delete this shelter?"
+    );
+
+    if (confirmDelete) {
+
+        shelters.splice(index, 1);
+
+        localStorage.setItem(
+            "shelters",
+            JSON.stringify(shelters)
+        );
+
+        displayShelters();
+
+        alert("Shelter deleted successfully!");
+    }
+}
+
+function updateShelter(index) {
+
+    let shelter = shelters[index];
+
+    let newName = prompt(
+        "Enter new shelter name:",
+        shelter.name
+    );
+
+    if (newName === null || newName.trim() === "") {
         return;
     }
 
-    shelterList.textContent = "";
+    let newLocation = prompt(
+        "Enter new location:",
+        shelter.location
+    );
 
-    if (shelters.length === 0) {
-        const emptyMessage = document.createElement("p");
-        emptyMessage.textContent = "No registered shelters are available yet.";
-        shelterList.appendChild(emptyMessage);
+    if (newLocation === null || newLocation.trim() === "") {
         return;
     }
+
+    shelter.name = newName.trim();
+    shelter.location = newLocation.trim();
+
+    localStorage.setItem(
+        "shelters",
+        JSON.stringify(shelters)
+    );
+
+    displayShelters();
+    displaySheltersOnMap();
+
+    alert("Shelter updated successfully!");
+}
+
+// Load saved hazard reports
+let hazardReports = JSON.parse(
+    localStorage.getItem("hazardReports")
+) || [];
+
+// Display reports
+function displayHazards() {
+
+    let output = "";
+
+    hazardReports.forEach(function(report, index) {
+
+        output += `
+        <div class="hazard-card">
+
+            <h3>${report.hazard}</h3>
+
+            <p>Location: ${report.location}</p>
+
+            <p>Severity: ${report.severity}</p>
+
+            <p>Status: ${report.status}</p>
+
+            <button onclick="verifyHazard(${index})">
+                Verify
+            </button>
+
+            <button onclick="rejectHazard(${index})">
+                Reject
+            </button>
+
+        </div>
+        `;
+    });
+
+    document.getElementById("hazardList").innerHTML = output;
+}
+
+// Verify report
+function verifyHazard(index) {
+
+    hazardReports[index].status = "Verified";
+
+    saveHazards();
+    displayHazardsOnMap();
+
+    alert("Hazard report verified!");
+}
+
+// Reject report
+function rejectHazard(index) {
+
+    hazardReports[index].status = "Rejected";
+
+    saveHazards();
+
+    alert("Hazard report rejected!");
+}
+
+// Save reports
+function saveHazards() {
+
+    localStorage.setItem(
+        "hazardReports",
+        JSON.stringify(hazardReports)
+    );
+
+    displayHazards();
+}
+// Add additional locations to the map initialized above.
+let hubballiMarker = L.marker([15.3647, 75.1240])
+    .addTo(map);
+
+hubballiMarker.bindPopup(
+    "Hubballi - Disaster Relief Area"
+);// Mark flooded road
+L.circleMarker([15.3700, 75.1200], {
+    radius: 10,
+    color: "red",
+    fillColor: "red",
+    fillOpacity: 0.8
+}).addTo(map)
+.bindPopup("Flooded Road - Hubballi");
+
+// Mark blocked bridge
+L.circleMarker([15.3600, 75.1300], {
+    radius: 10,
+    color: "orange",
+    fillColor: "orange",
+    fillOpacity: 0.8
+}).addTo(map)
+.bindPopup("Blocked Bridge - Hubballi");
+
+// Mark relief shelter
+L.marker([15.3650, 75.1150])
+.addTo(map)
+.bindPopup("Relief Shelter - Hubballi");
+// Display route between two locations
+
+// Starting locations
+const locations = {
+    hubballi: [15.3647, 75.1240],
+    gadag: [15.4290, 75.6290]
+};
+
+// Relief shelters
+const destinations = {
+    shelter1: [15.3650, 75.1150],
+    shelter2: [15.3700, 75.1300]
+};
+
+// Store route control
+let routeControl = null;
+
+// Find route button
+document.getElementById("findRoute")
+.addEventListener("click", function() {
+
+    let start = document.getElementById("startLocation").value;
+
+    let destination = document.getElementById("destination").value;
+
+    if (routeControl) {
+        map.removeControl(routeControl);
+    }
+
+    routeControl = L.Routing.control({
+
+        waypoints: [
+            L.latLng(...locations[start]),
+            L.latLng(...destinations[destination])
+        ],
+
+        addWaypoints: false,
+
+        routeWhileDragging: false
+
+    }).addTo(map);
+
+    document.getElementById("routeMessage").innerText =
+        "Finding route...";
+
+    routeControl.on("routesfound", function() {
+        document.getElementById("routeMessage").innerText =
+            "Route displayed successfully!";
+    });
+
+    routeControl.on("routingerror", function() {
+        document.getElementById("routeMessage").innerText =
+            "Unable to find route. Please try again.";
+    });
+
+});
+
+function displayHazardsOnMap() {
+
+    // Remove old hazard markers
+    if (window.hazardMarkers) {
+        window.hazardMarkers.forEach(function(marker) {
+            map.removeLayer(marker);
+        });
+    }
+
+    window.hazardMarkers = [];
+
+    // Demonstration locations
+    const hazardLocations = {
+        "Hubballi": [15.3700, 75.1200],
+        "Gadag": [15.4290, 75.6290]
+    };
+
+    hazardReports.forEach(function(report) {
+
+        // Show only verified reports
+        if (report.status !== "Verified") {
+            return;
+        }
+
+        let position = hazardLocations[report.location];
+
+        if (!position) {
+            return;
+        }
+
+        let markerColor =
+            report.hazard.toLowerCase().includes("bridge")
+            ? "orange"
+            : "red";
+
+        let marker = L.circleMarker(position, {
+            radius: 10,
+            color: markerColor,
+            fillColor: markerColor,
+            fillOpacity: 0.8
+        }).addTo(map);
+
+        marker.bindPopup(
+            "Hazard: " + report.hazard +
+            "<br>Location: " + report.location +
+            "<br>Severity: " + report.severity +
+            "<br>Status: " + report.status
+        );
+
+        window.hazardMarkers.push(marker);
+
+    });
+}
+
+function displaySheltersOnMap() {
+
+    // Remove previous shelter markers
+    if (window.shelterMarkers) {
+        window.shelterMarkers.forEach(function(marker) {
+            map.removeLayer(marker);
+        });
+    }
+
+    window.shelterMarkers = [];
+
+    // Demonstration coordinates
+    const shelterLocations = {
+        "Hubballi": [15.3650, 75.1150],
+        "Gadag": [15.4300, 75.6200]
+    };
 
     shelters.forEach(function(shelter) {
+
+        let position = shelterLocations[shelter.location];
+
+        if (!position) {
+            return;
+        }
+
+        let marker = L.marker(position).addTo(map);
+
+        marker.bindPopup(`
+            <h3>${shelter.name}</h3>
+            <p>Location: ${shelter.location}</p>
+            <p>Available Beds: ${shelter.availableBeds}</p>
+            <p>Food Stock: ${shelter.food}</p>
+            <p>Medical Supplies: ${shelter.medical}</p>
+        `);
+
+        window.shelterMarkers.push(marker);
+
+    });
+}
+
+function updateShelterDashboard() {
+
+    let totalShelters = shelters.length;
+
+    let availableBeds = 0;
+    let totalFood = 0;
+    let totalMedical = 0;
+
+    shelters.forEach(function(shelter) {
+
+        availableBeds += Number(shelter.availableBeds);
+        totalFood += Number(shelter.food);
+        totalMedical += Number(shelter.medical);
+
+    });
+
+    document.getElementById("totalShelters").innerText =
+        totalShelters;
+
+    document.getElementById("availableBeds").innerText =
+        availableBeds;
+
+    document.getElementById("totalFood").innerText =
+        totalFood;
+
+    document.getElementById("totalMedical").innerText =
+        totalMedical;
+}
+
+function searchShelters() {
+    const searchLocation = document.getElementById("searchLocation");
+    const searchResults = document.getElementById("searchResults");
+    const query = searchLocation.value.trim().toLowerCase();
+
+    searchResults.textContent = "";
+
+    if (!query) {
+        searchResults.textContent = "Enter a location to search for shelters.";
+        return;
+    }
+
+    const matches = shelters.filter(function(shelter) {
+        return shelter.location.toLowerCase().includes(query);
+    });
+
+    if (matches.length === 0) {
+        searchResults.textContent = "No shelters found for that location.";
+        return;
+    }
+
+    matches.forEach(function(shelter) {
         const card = document.createElement("article");
-        card.className = "shelter-card";
+        card.className = "shelter-search-card";
 
         const heading = document.createElement("h3");
         heading.textContent = shelter.name;
@@ -260,7 +645,6 @@ function displayShelters() {
 
         [
             "Location: " + shelter.location,
-            "Total Beds: " + shelter.totalBeds,
             "Available Beds: " + shelter.availableBeds,
             "Food Stock: " + shelter.food,
             "Medical Supplies: " + shelter.medical
@@ -270,8 +654,9 @@ function displayShelters() {
             card.appendChild(paragraph);
         });
 
-        shelterList.appendChild(card);
+        searchResults.appendChild(card);
     });
 }
 
+// Display the current shelter dashboard when the page loads.
 displayShelters();

@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet"
+href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css"/>
+
+<script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
@@ -12,6 +16,12 @@
 href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet"
 href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css">
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<script
+src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
 </head>
 
 
@@ -30,6 +40,7 @@ href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-mach
             <a href="#contacts">Emergency Contacts</a>
              <a href="#admin">Admin</a>
         </nav>
+
     </header>
 
     <!-- Home Section -->
@@ -102,6 +113,28 @@ href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-mach
     <section class="shelters" id="shelters">
         <h2>Relief Shelter Information</h2>
 
+        <div class="shelter-dashboard">
+            <div class="dashboard-card">
+                <h3>Total Shelters</h3>
+                <p id="totalShelters">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Available Beds</h3>
+                <p id="availableBeds">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Food Stock</h3>
+                <p id="totalFood">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Medical Supplies</h3>
+                <p id="totalMedical">0</p>
+            </div>
+        </div>
+
         <p>
             Find available shelter facilities during
             emergency situations.
@@ -114,9 +147,22 @@ href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-mach
             <p>Food: Available</p>
             <p>Medical Supplies: Available</p>
         </div>
+    </section>
 
-        <h3 class="shelter-list-heading">Registered Shelters</h3>
-        <div id="shelterList" class="shelter-list" aria-live="polite"></div>
+    <section id="citizen-shelter-search">
+        <h2>Find a Relief Shelter</h2>
+
+        <input
+            type="text"
+            id="searchLocation"
+            placeholder="Enter location"
+        >
+
+        <button type="button" onclick="searchShelters()">
+            Search Shelter
+        </button>
+
+        <div id="searchResults" aria-live="polite"></div>
     </section>
     <!-- Report Hazard Section -->
 <section class="report-section" id="report-hazard">
@@ -188,45 +234,10 @@ href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-mach
     <p>Review and verify citizen hazard reports.</p>
 
     <div id="adminReports"></div>
+    <h2>Citizen Hazard Reports</h2>
 
-</section>
-<section id="shelter-management">
-    <h2>Shelter Management</h2>
+<div id="hazardList"></div>
 
-    <form id="shelterForm">
-
-        <input type="text"
-               id="shelterName"
-               placeholder="Shelter Name"
-               required>
-
-        <input type="text"
-               id="shelterLocation"
-               placeholder="Shelter Location"
-               required>
-
-        <input type="number"
-               id="totalBeds"
-               placeholder="Total Beds"
-               required>
-
-        <input type="number"
-               id="occupiedBeds"
-               placeholder="Occupied Beds"
-               required>
-
-        <input type="number"
-               id="foodStock"
-               placeholder="Food Stock"
-               required>
-
-        <input type="number"
-               id="medicalStock"
-               placeholder="Medical Supplies"
-               required>
-
-        <button type="submit">Add Shelter</button>
-    </form>
 </section>
 
 
@@ -263,13 +274,45 @@ href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-mach
     </div>
 
     <div id="map"></div>
+    <h3>Find a Route to Relief Shelter</h3>
+
+<label>Starting Location:</label>
+
+<select id="startLocation">
+    <option value="hubballi">Hubballi</option>
+    <option value="gadag">Gadag</option>
+</select>
+
+<br><br>
+
+<label>Destination:</label>
+
+<select id="destination">
+    <option value="shelter1">Government School</option>
+    <option value="shelter2">Relief Center</option>
+</select>
+
+<br><br>
+
+<button id="findRoute">
+    Find Route
+</button>
+
+<p id="routeMessage"></p>
 
 </section>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="script.js"></script>
 <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
 
+<section id="map-section">
 
+    <h2>Flood-Safe Route Navigator</h2>
 
+    <p>View flood locations and relief shelters.</p>
+
+    <div id="map"></div>
+
+</section>
 </body>
 </html>
