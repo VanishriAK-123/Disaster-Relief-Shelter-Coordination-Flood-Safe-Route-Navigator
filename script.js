@@ -238,42 +238,58 @@ if (shelterForm) {
 }
 
 function displayShelters() {
+    const shelterList = document.getElementById("shelterList");
 
-    let output = "";
+    if (!shelterList) {
+        return;
+    }
+
+    shelterList.textContent = "";
+
+    if (shelters.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.textContent = "No shelters have been added yet.";
+        shelterList.appendChild(emptyMessage);
+    }
 
     shelters.forEach(function(shelter, index) {
+        const card = document.createElement("article");
+        card.className = "shelter-card";
 
-        output += `
-        <div class="shelter-card">
+        const heading = document.createElement("h3");
+        heading.textContent = shelter.name;
+        card.appendChild(heading);
 
-            <h3>${shelter.name}</h3>
+        [
+            "Location: " + shelter.location,
+            "Total Beds: " + shelter.totalBeds,
+            "Available Beds: " + shelter.availableBeds,
+            "Food Stock: " + shelter.food,
+            "Medical Supplies: " + shelter.medical
+        ].forEach(function(detail) {
+            const paragraph = document.createElement("p");
+            paragraph.textContent = detail;
+            card.appendChild(paragraph);
+        });
 
-            <p>Location: ${shelter.location}</p>
+        const updateButton = document.createElement("button");
+        updateButton.type = "button";
+        updateButton.textContent = "Update";
+        updateButton.addEventListener("click", function() {
+            updateShelter(index);
+        });
+        card.appendChild(updateButton);
 
-            <p>Total Beds: ${shelter.totalBeds}</p>
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", function() {
+            deleteShelter(index);
+        });
+        card.appendChild(deleteButton);
 
-            <p>Available Beds: ${shelter.availableBeds}</p>
-
-            <p>Food Stock: ${shelter.food}</p>
-
-            <p>Medical Supplies: ${shelter.medical}</p>
-
-            <button onclick="updateShelter(${index})">
-                Update
-            </button>
-
-            <button onclick="deleteShelter(${index})">
-                Delete
-            </button>
-
-        </div>
-        `;
+        shelterList.appendChild(card);
     });
-
-    const shelterList = document.getElementById("shelterList");
-    if (shelterList) {
-        shelterList.innerHTML = output;
-    }
 
     updateShelterDashboard();
     displaySheltersOnMap();
@@ -607,19 +623,31 @@ document.getElementById("findRoute")
         }
 
         let marker = L.marker(position).addTo(map);
+        const popup = document.createElement("div");
 
-        marker.bindPopup(`
-            <h3>${shelter.name}</h3>
-            <p>Location: ${shelter.location}</p>
-            <p>Available Beds: ${shelter.availableBeds}</p>
-            <p>Food Stock: ${shelter.food}</p>
-            <p>Medical Supplies: ${shelter.medical}</p>
-        `);
+        const heading = document.createElement("h3");
+        heading.textContent = shelter.name;
+        popup.appendChild(heading);
+
+        [
+            "Location: " + shelter.location,
+            "Available Beds: " + shelter.availableBeds,
+            "Food Stock: " + shelter.food,
+            "Medical Supplies: " + shelter.medical
+        ].forEach(function(detail) {
+            const paragraph = document.createElement("p");
+            paragraph.textContent = detail;
+            popup.appendChild(paragraph);
+        });
+
+        marker.bindPopup(popup);
 
         window.shelterMarkers.push(marker);
 
     });
-}function updateShelterDashboard() {
+}
+
+function updateShelterDashboard() {
 
     let totalShelters = shelters.length;
 
@@ -648,8 +676,8 @@ document.getElementById("findRoute")
         totalMedical;
 }
 
-// Display dashboard when website opens
-updateShelterDashboard();
+// Display saved shelters and the dashboard when the website opens.
+displayShelters();
 function updateEmergencyDashboard() {
 
     // Total hazard reports
