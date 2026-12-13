@@ -238,61 +238,60 @@ if (shelterForm) {
 }
 
 function displayShelters() {
-    const shelterList = document.getElementById("shelterList");
 
-    if (!shelterList) {
-        return;
-    }
-
-    shelterList.textContent = "";
-
-    if (shelters.length === 0) {
-        const emptyMessage = document.createElement("p");
-        emptyMessage.textContent = "No shelters have been added yet.";
-        shelterList.appendChild(emptyMessage);
-    }
+    let output = "";
 
     shelters.forEach(function(shelter, index) {
-        const card = document.createElement("article");
-        card.className = "shelter-card";
 
-        const heading = document.createElement("h3");
-        heading.textContent = shelter.name;
-        card.appendChild(heading);
+        output += `
+        <div class="shelter-card">
 
-        [
-            "Location: " + shelter.location,
-            "Total Beds: " + shelter.totalBeds,
-            "Available Beds: " + shelter.availableBeds,
-            "Food Stock: " + shelter.food,
-            "Medical Supplies: " + shelter.medical
-        ].forEach(function(detail) {
-            const paragraph = document.createElement("p");
-            paragraph.textContent = detail;
-            card.appendChild(paragraph);
-        });
+            <h3>${escapeHtml(shelter.name)}</h3>
 
-        const updateButton = document.createElement("button");
-        updateButton.type = "button";
-        updateButton.textContent = "Update";
-        updateButton.addEventListener("click", function() {
-            updateShelter(index);
-        });
-        card.appendChild(updateButton);
+            <p>Location: ${escapeHtml(shelter.location)}</p>
 
-        const deleteButton = document.createElement("button");
-        deleteButton.type = "button";
-        deleteButton.textContent = "Delete";
-        deleteButton.addEventListener("click", function() {
-            deleteShelter(index);
-        });
-        card.appendChild(deleteButton);
+            <p>Total Beds: ${escapeHtml(shelter.totalBeds)}</p>
 
-        shelterList.appendChild(card);
+            <p>Available Beds: ${escapeHtml(shelter.availableBeds)}</p>
+
+            <p>Food Stock: ${escapeHtml(shelter.food)}</p>
+
+            <p>Medical Supplies: ${escapeHtml(shelter.medical)}</p>
+
+            <button onclick="updateShelter(${index})">
+                Update
+            </button>
+
+            <button onclick="deleteShelter(${index})">
+                Delete
+            </button>
+
+        </div>
+        `;
     });
 
+    const shelterList = document.getElementById("shelterList");
+    if (shelterList) {
+        shelterList.innerHTML = output;
+    }
+
     updateShelterDashboard();
+    updateEmergencyDashboard();
     displaySheltersOnMap();
+}
+
+function escapeHtml(value) {
+    const entities = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+    };
+
+    return String(value).replace(/[&<>"']/g, function(character) {
+        return entities[character];
+    });
 }
 
 function searchShelters() {
@@ -357,7 +356,9 @@ function deleteShelter(index) {
 
         alert("Shelter deleted successfully!");
     }
-}function updateShelter(index) {
+}
+
+function updateShelter(index) {
 
     let shelter = shelters[index];
 
@@ -392,7 +393,9 @@ function deleteShelter(index) {
     displaySheltersOnMap();
 
     alert("Shelter updated successfully!");
-}// Load saved hazard reports
+}
+
+// Load saved hazard reports
 let hazardReports = JSON.parse(
     localStorage.getItem("hazardReports")
 ) || [];
@@ -597,7 +600,9 @@ document.getElementById("findRoute")
         window.hazardMarkers.push(marker);
 
     });
-}function displaySheltersOnMap() {
+}
+
+function displaySheltersOnMap() {
 
     // Remove previous shelter markers
     if (window.shelterMarkers) {
@@ -623,24 +628,14 @@ document.getElementById("findRoute")
         }
 
         let marker = L.marker(position).addTo(map);
-        const popup = document.createElement("div");
 
-        const heading = document.createElement("h3");
-        heading.textContent = shelter.name;
-        popup.appendChild(heading);
-
-        [
-            "Location: " + shelter.location,
-            "Available Beds: " + shelter.availableBeds,
-            "Food Stock: " + shelter.food,
-            "Medical Supplies: " + shelter.medical
-        ].forEach(function(detail) {
-            const paragraph = document.createElement("p");
-            paragraph.textContent = detail;
-            popup.appendChild(paragraph);
-        });
-
-        marker.bindPopup(popup);
+        marker.bindPopup(`
+            <h3>${escapeHtml(shelter.name)}</h3>
+            <p>Location: ${escapeHtml(shelter.location)}</p>
+            <p>Available Beds: ${escapeHtml(shelter.availableBeds)}</p>
+            <p>Food Stock: ${escapeHtml(shelter.food)}</p>
+            <p>Medical Supplies: ${escapeHtml(shelter.medical)}</p>
+        `);
 
         window.shelterMarkers.push(marker);
 
@@ -676,8 +671,9 @@ function updateShelterDashboard() {
         totalMedical;
 }
 
-// Display saved shelters and the dashboard when the website opens.
+// Display saved shelters and dashboards when the website opens.
 displayShelters();
+
 function updateEmergencyDashboard() {
 
     // Total hazard reports
@@ -715,8 +711,6 @@ function updateEmergencyDashboard() {
     document.getElementById("emergencyBeds").innerText = beds;
 }
 
-// Update dashboard
-updateEmergencyDashboard();
 // Emergency Alert System
 
 let emergencyAlerts = JSON.parse(

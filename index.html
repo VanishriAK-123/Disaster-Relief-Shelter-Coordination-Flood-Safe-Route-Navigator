@@ -100,41 +100,46 @@
     <!-- Shelter Section -->
     <section class="shelters" id="shelters">
         <h2>Relief Shelter Information</h2>
+        <!-- Add Safe Shelter Form -->
+<div class="add-shelter-section">
 
-        <div class="add-shelter-section">
-            <h2>Add Safe Shelter Details</h2>
+    <h2>Add Safe Shelter Details</h2>
 
-            <form id="shelterForm">
-                <label for="shelterName">Shelter Name:</label>
-                <input type="text" id="shelterName"
-                       placeholder="Enter shelter name" required>
+    <form id="shelterForm">
 
-                <label for="shelterLocation">Location:</label>
-                <input type="text" id="shelterLocation"
-                       placeholder="Example: Hubballi" required>
+        <label>Shelter Name:</label>
+        <input type="text" id="shelterName"
+               placeholder="Enter shelter name" required>
 
-                <label for="totalBeds">Total Beds:</label>
-                <input type="number" id="totalBeds"
-                       placeholder="Enter total beds" min="1" required>
+        <label>Location:</label>
+        <input type="text" id="shelterLocation"
+               placeholder="Example: Hubballi" required>
 
-                <label for="occupiedBeds">Occupied Beds:</label>
-                <input type="number" id="occupiedBeds"
-                       placeholder="Enter occupied beds" min="0" required>
+        <label>Total Beds:</label>
+        <input type="number" id="totalBeds"
+               placeholder="Enter total beds" min="1" required>
 
-                <label for="foodStock">Food Stock (available units):</label>
-                <input type="number" id="foodStock"
-                       placeholder="Enter food stock" min="0" required>
+        <label>Occupied Beds:</label>
+        <input type="number" id="occupiedBeds"
+               placeholder="Enter occupied beds" min="0" required>
 
-                <label for="medicalStock">Medical Supplies (available units):</label>
-                <input type="number" id="medicalStock"
-                       placeholder="Enter medical supplies" min="0" required>
+        <label>Food Stock (number of available food units):</label>
+        <input type="number" id="foodStock"
+               placeholder="Enter food stock" min="0" required>
 
-                <button type="submit">Save Shelter</button>
-            </form>
+        <label>Medical Supplies (number of available units):</label>
+        <input type="number" id="medicalStock"
+               placeholder="Enter medical supplies" min="0" required>
 
-            <h3>Saved Relief Shelters</h3>
-            <div id="shelterList" aria-live="polite"></div>
-        </div>
+        <button type="submit">Save Shelter</button>
+
+    </form>
+
+    <h3>Saved Relief Shelters</h3>
+
+    <div id="shelterList"></div>
+
+</div>
 
         <div class="shelter-dashboard">
             <div class="dashboard-card">
